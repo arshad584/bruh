@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special | 2025</title>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --accent: #ff3e83;
+            --bg-dark: #050505;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ff3e83, #ffafcc, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Bento Item Image Styling */
+        .bento-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .bento-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            opacity: 0.8;
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { width: 0px; }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Intro Overlay -->
+    <div id="intro-overlay" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center text-center p-6">
+        <div class="reveal-text">
+            <h2 class="text-xl text-gray-400 mb-4 tracking-widest uppercase">A Private Message For</h2>
+            <h1 class="text-6xl md:text-8xl font-serif mb-8 italic">Alex</h1> <!-- Vallari -->
+            <button onclick="startExperience()" class="px-8 py-4 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all duration-500 tracking-tighter uppercase text-sm">
+                Unlock the Magic
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="opacity-0">
+        
+        <!-- Hero Section -->
+        <section class="h-screen flex items-center justify-center relative px-6">
+            <div class="text-center">
+                <p class="text-accent mb-4 tracking-[0.3em] uppercase text-sm font-semibold">Today is yours</p>
+                <h1 class="text-7xl md:text-9xl font-serif italic mb-6">Happy <br> <span class="text-gradient">Birthday.</span></h1>
+                <p class="text-gray-400 max-w-md mx-auto leading-relaxed">A digital scrapbook of the moments that made this year beautiful.</p>
+            </div>
+            <div class="absolute bottom-10 animate-bounce">
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Bento Grid Gallery Section -->
+        <section class="max-w-6xl mx-auto px-6 py-20">
+            <h2 class="text-4xl font-serif italic mb-12">Gallery of Us</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px]">
+                
+                <!-- Main Large Image -->
+                <div class="bento-item glass-card md:col-span-2 md:row-span-2 relative">
+                    <img src="https://images.unsplash.com/photo-1516724562728-afc824a36e84?q=80&w=2071&auto=format&fit=crop" alt="Memory 1">
+                    <div class="image-overlay"></div>
+                    <p class="z-20 absolute bottom-6 left-6 font-semibold text-xl italic font-serif">The most beautiful soul.</p>
+                </div>
+
+                <!-- Quote Card -->
+                <div class="bento-item glass-card md:col-span-2 flex flex-col justify-center p-8 bg-gradient-to-br from-pink-500/10 to-transparent">
+                    <i data-lucide="heart" class="text-pink-500 mb-4"></i>
+                    <p class="italic text-xl leading-relaxed font-serif">"You are the poem I never knew how to write, and this life is the story I've always wanted to tell."</p>
+                </div>
+
+                <!-- Medium Image 1 -->
+                <div class="bento-item glass-card md:col-span-1 relative">
+                    <img src="https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?q=80&w=1935&auto=format&fit=crop" alt="Memory 2">
+                </div>
+
+                <!-- Medium Image 2 -->
+                <div class="bento-item glass-card md:col-span-1 relative">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop" alt="Memory 3">
+                </div>
+
+                <!-- Stat Card -->
+                <div class="bento-item glass-card flex items-center justify-center p-6 text-center">
+                    <div>
+                        <p class="text-4xl font-bold text-gradient">365</p>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mt-2">Days of Smiles</p>
+                    </div>
+                </div>
+
+                <!-- Wide Image -->
+                <div class="bento-item glass-card md:col-span-2 relative">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1974&auto=format&fit=crop" alt="Memory 4">
+                    <div class="image-overlay"></div>
+                    <p class="z-20 absolute bottom-4 left-6 text-sm uppercase tracking-tighter">Golden hour vibes</p>
+                </div>
+
+                <!-- Small Icon Card -->
+                <div class="bento-item glass-card flex items-center justify-center p-6">
+                    <i data-lucide="camera" class="w-8 h-8 text-blue-400"></i>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- The Emotional Message -->
+        <section class="py-32 px-6 flex justify-center">
+            <div class="max-w-2xl text-center">
+                <div class="inline-block p-4 rounded-full bg-white/5 mb-8">
+                    <i data-lucide="sparkles" class="text-yellow-400"></i>
+                </div>
+                <h3 class="text-3xl md:text-5xl font-serif mb-8 leading-tight">To my favorite person,</h3>
+                <div class="space-y-6 text-lg text-gray-300 leading-relaxed font-light">
+                    <p>I wanted to create something as unique as you are. Today isn't just about another year passing—it's about celebrating the incredible light you bring into this world.</p>
+                    <p>From the small laughs to the big adventures, every moment with you is a gift I hold close to my heart.</p>
+                    <p class="text-white font-medium italic font-serif text-2xl">I hope today is filled with the same magic you give to everyone else.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Gift Section -->
+        <section class="py-20 flex flex-col items-center justify-center">
+            <div id="gift-container" class="cursor-pointer group relative">
+                <div id="gift-box" class="w-48 h-48 bg-gradient-to-br from-pink-500 to-rose-700 rounded-2xl shadow-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                    <i data-lucide="gift" class="w-20 h-20 text-white animate-pulse"></i>
+                    <div class="absolute -top-4 w-52 h-6 bg-rose-400 rounded-full blur-xl opacity-50"></div>
+                </div>
+                <p id="click-me" class="mt-8 text-sm tracking-widest uppercase opacity-60 group-hover:opacity-100 transition-opacity">Click to Open Your Wish</p>
+            </div>
+            
+            <div id="wish-reveal" class="hidden text-center mt-12 scale-50 opacity-0 transition-all duration-700">
+                <h4 class="text-4xl font-serif italic text-gradient mb-4">May all your dreams come true!</h4>
+                <p class="text-gray-400">I'll be right here cheering you on, always.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-20 text-center border-t border-white/5">
+            <p class="text-xs tracking-widest text-gray-600 mb-4 uppercase">Made with Love for Alex</p>
+            <div class="flex justify-center space-x-6 text-gray-400">
+                <i data-lucide="heart" class="w-5 h-5 hover:text-pink-500 cursor-pointer transition-colors"></i>
+                <i data-lucide="sparkles" class="w-5 h-5 hover:text-white cursor-pointer transition-colors"></i>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="bg-canvas" class="heart-bg"></canvas>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor Movement
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Start Experience Function
+        function startExperience() {
+            gsap.to("#intro-overlay", {
+                opacity: 0,
+                duration: 1.5,
+                ease: "power4.inOut",
+                onComplete: () => {
+                    document.getElementById('intro-overlay').style.display = 'none';
+                    gsap.to("#main-content", { opacity: 1, duration: 1 });
+                    initAnimations();
+                }
+            });
+        }
+
+        // Confetti Logic
+        const giftBox = document.getElementById('gift-container');
+        giftBox.addEventListener('click', () => {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff3e83', '#ffffff', '#ffafcc']
+            });
+
+            gsap.to("#gift-box", { rotation: 360, scale: 0, duration: 0.8, ease: "back.in" });
+            setTimeout(() => {
+                document.getElementById('click-me').classList.add('hidden');
+                const wish = document.getElementById('wish-reveal');
+                wish.classList.remove('hidden');
+                gsap.to(wish, { opacity: 1, scale: 1, duration: 1, ease: "power4.out" });
+            }, 500);
+        });
+
+        // Background Particles
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 62, 131, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // GSAP Scroll Animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from(".bento-item", {
+                scrollTrigger: {
+                    trigger: ".grid",
+                    start: "top 80%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power4.out"
+            });
+
+            gsap.from("h3, p", {
+                scrollTrigger: {
+                    trigger: "h3",
+                    start: "top 85%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.3
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
